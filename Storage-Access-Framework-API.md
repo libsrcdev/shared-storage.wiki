@@ -1,12 +1,28 @@
-## Importation
+## Import package
 
 ```dart
 import 'package:shared_storage/saf.dart' as saf;
 ```
 
-## Example
+### Notice the alias
 
-The example project does use of most of these APIs, that is available at `/example`[](https://github.com/lakscastro/shared-storage/tree/master/example)
+Be aware that if you import the package `import '...' as saf;` (strongly recommended) you should prefix all method calls with `saf`, example:
+
+```dart
+saf.openDocumentTree(...);
+saf.listFiles(...);
+```
+
+But if you import without alias `import '...';` (Not recommeded because can conflict with other method names) you should use directly as functions:
+
+```dart
+openDocumentTree(...);
+listFiles(...);
+```
+
+## Example project
+
+The example project does use of most of these APIs, that is available at [`/example`](https://github.com/lakscastro/shared-storage/tree/master/example)
 
 ## Concepts
 
@@ -113,6 +129,37 @@ for (final UriPermission uri of grantedUris) {
 
 /// You can also revoke a single Uri
 await releasePersistableUriPermission(grantedUris[0]);
+```
+
+## Alias methods
+
+These APIs are only shortcuts/alias, that is, they do not call native code directly, these are just convenient methods.
+
+### <samp>isPersistedUri</samp>
+
+<samp>Alias for `persistedUriPermissions`</samp>
+
+Check if a given `Uri` is persisted/granted, that is, you have permission over it.
+
+```dart
+/// Can be any Uri
+final Uri maybeGrantedUri = ...
+
+final bool ensureThisIsGrantedUri = await isPersistedUri(maybeGrantedUri);
+
+if (ensureThisIsGrantedUri) {
+  print('I have permission over the Uri: $maybeGrantedUri');
+}
+```
+
+Alias implementation:
+
+```dart
+Future<bool> isPersistedUri(Uri uri) async {
+  final persistedUris = await persistedUriPermissions();
+
+  return persistedUris?.any((persistedUri) => persistedUri.uri == uri) ?? false;
+}
 ```
 
 ## Android Official Documentation
