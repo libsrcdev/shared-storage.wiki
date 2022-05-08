@@ -42,8 +42,6 @@ All these APIs are module based, which means they are implemented separadely and
 
 > To request support for some API that is not currently included open a issue explaining your usecase and the API you want to make available, the same applies for new methods or activities for the current APIs.
 
-<br>
-
 ## Support
 
 If you have ideas to share, bugs to report or need support, you can either open an issue or join our Discord server
